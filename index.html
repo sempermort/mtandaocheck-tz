@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="Check the original TCRA mobile number prefix allocation for Tanzanian phone numbers. Single and bulk lookup.">
+  <title>MtandaoCheck TZ — Tanzania Network Identifier</title>
+  <link rel="stylesheet" href="./src/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#top"><span class="brand-mark">MC</span><span>MtandaoCheck <b>TZ</b><small>Know the number. Know the allocation.</small></span></a><span class="country-pill">🇹🇿 TANZANIA</span></header>
+<main class="container" id="top">
+  <section class="hero"><p class="eyebrow">TANZANIAN MOBILE NUMBER TOOL</p><h1>Find the network behind a number.</h1><p>Check one number or analyse an entire list — privately in your browser.</p></section>
+  <nav class="tabs" aria-label="Application sections">
+    <button class="tab active" data-view="single" aria-selected="true">Single lookup</button>
+    <button class="tab" data-view="bulk" aria-selected="false">Bulk checker</button>
+    <button class="tab" data-view="dashboard" aria-selected="false">Dashboard</button>
+  </nav>
+
+  <section class="view panel" id="view-single">
+    <form id="single-form"><label for="phone-input">Tanzanian mobile number</label><div class="input-row"><input id="phone-input" type="tel" inputmode="tel" autocomplete="tel" placeholder="0712 345 678" required><button class="primary" type="submit">Identify network</button></div><p class="hint">Accepted: 0712345678 · 255712345678 · +255 712 345 678</p></form>
+    <div id="single-result" aria-live="polite"></div>
+    <div class="examples"><span>Try:</span><button class="example" data-number="0612345678">0612…</button><button class="example" data-number="0712345678">0712…</button><button class="example" data-number="0782345678">0782…</button><button class="example" data-number="0752345678">0752…</button><button class="example" data-number="0732345678">0732…</button></div>
+  </section>
+
+  <section class="view panel hidden" id="view-bulk">
+    <form id="bulk-form"><label for="bulk-input">Paste numbers (one per line or separated by commas)</label><textarea id="bulk-input" rows="7" placeholder="0712345678&#10;+255 762 123 456&#10;0788 111 222"></textarea>
+      <div class="bulk-controls"><label class="file-picker" for="file-input">Import CSV / Excel (.csv, .txt, .xlsx, .xls)<input id="file-input" type="file" accept=".csv,.txt,.xlsx,.xls,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"></label><button class="primary" type="submit">Analyse list</button></div>
+      <p class="hint">For spreadsheets, the first column is read. Files are processed locally and are not uploaded.</p>
+    </form>
+    <div id="bulk-output" class="hidden"><div id="bulk-summary" class="summary-grid"></div><div class="table-wrap"><table><thead><tr><th>Original input</th><th>Normalized</th><th>Prefix</th><th>Allocation</th><th>Result</th></tr></thead><tbody id="bulk-results"></tbody></table></div><div class="export-row"><button id="export-csv" class="secondary">Export CSV</button><button id="export-xlsx" class="secondary">Export Excel</button></div></div>
+  </section>
+
+  <section class="view hidden" id="view-dashboard">
+    <div class="stats-grid" id="stats-grid"></div>
+    <div class="panel chart-panel"><div class="section-head"><div><h2>Network distribution</h2><p>Based on the most recent bulk analysis in this browser session.</p></div></div><div class="chart-wrap"><canvas id="network-chart" aria-label="Network distribution chart"></canvas><p id="chart-fallback" class="hint hidden">Chart library did not load. Your lookup results are still available.</p></div></div>
+    <div class="panel allocation-panel"><div class="section-head"><div><h2>Configured TCRA allocations</h2><p>Operational mobile destination-code blocks in the referenced plan.</p></div></div><div id="allocation-list"></div></div>
+  </section>
+
+  <aside class="disclaimer"><strong>Important about accuracy:</strong> This tool identifies the <em>original prefix allocation</em> in the TCRA numbering plan. Tanzania has mobile number portability; a subscriber may have moved to another operator without changing their number. This app does not query the live serving network.</aside>
+  <section class="source-line"><span>Prefix reference: TCRA National Numbering and Signalling Point Codes Plan, Version 1.16 (1 July 2026).</span> <a id="source-link" href="https://tcra.go.tz/tovuti/2026/mamlaka-website/communication-sector-plans/National_Numbering_and_Signaling_Point_Code_Plans_2026_486d1c745d.pdf" target="_blank" rel="noopener noreferrer">View official TCRA document ↗</a></section>
+  <footer>MtandaoCheck TZ <span>•</span> Static web app <span>•</span> No account required</footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>

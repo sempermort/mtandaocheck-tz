@@ -1,0 +1,21 @@
+{
+  "country": "Tanzania, United Republic of",
+  "countryCallingCode": "255",
+  "source": {
+    "authority": "Tanzania Communications Regulatory Authority (TCRA)",
+    "document": "National Numbering and Signalling Point Codes Plan",
+    "documentNumber": "TCRA/DICT/CRTM/PLA-NMSP/002",
+    "version": "1.16",
+    "published": "2026-07-01",
+    "table": "Table 6, pages 13-14",
+    "url": "https://tcra.go.tz/tovuti/2026/mamlaka-website/communication-sector-plans/National_Numbering_and_Signaling_Point_Code_Plans_2026_486d1c745d.pdf"
+  },
+  "dataType": "TCRA mobile destination-code allocation; not a live MNP lookup",
+  "networks": [
+    { "id": "halotel", "name": "Halotel", "legalName": "Viettel Tanzania PLC", "prefixes": ["061", "062", "063"], "color": "#f59e0b" },
+    { "id": "yas", "name": "Yas", "legalName": "Honora Tanzania PLC", "prefixes": ["065", "067", "070", "071", "077"], "color": "#7c3aed" },
+    { "id": "airtel", "name": "Airtel", "legalName": "Airtel Tanzania PLC", "prefixes": ["066", "068", "069", "078"], "color": "#dc2626" },
+    { "id": "vodacom", "name": "Vodacom", "legalName": "Vodacom Tanzania PLC", "prefixes": ["072", "074", "075", "076", "079"], "color": "#e11d48" },
+    { "id": "ttcl", "name": "TTCL", "legalName": "Tanzania Telecommunications Corporation", "prefixes": ["073"], "color": "#0891b2" }
+  ]
+}
